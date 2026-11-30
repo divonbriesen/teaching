@@ -12,6 +12,7 @@ Last updated: 2026-11-30 (validator now catches a missing stylesheet)
 - Keep this file current. Add everything that matters at least once a week.
 - Hard-to-undo things outside this repo (deleting, other repos, sending messages to other people) still get a check first.
 - Site copy follows the voice rules in `CLAUDE.md` (no em dashes, plain words).
+- This repo is public. No student names, usernames, site addresses or results in files, code comments or commit messages. Use made-up examples.
 
 ## Log
 
@@ -42,9 +43,9 @@ Validator (`tools/standards-check.js`):
 - The PAGE RULES header now reads "in WEB115" (course id capitalized) instead of "on web115".
 - Rule labels in the Fizz Buzz rules were shortened to plain wording.
 
-Tested against live student pages (amcrare, kalebweaver33, thuggin6 `/web115/`): the id, h2, greeting and one-line checks behave as intended. Method: headless Chromium (Playwright), loading each live page with `tools/standards-check.js` and `standards/rules.json` served from the local clone, then reading the report panel.
+Tested against three live student course pages: the id, h2, greeting and one-line checks behave as intended. Method: headless Chromium (Playwright), loading each live page with `tools/standards-check.js` and `standards/rules.json` served from the local clone, then reading the report panel.
 
-Later on 2026-11-25: id naming rule changed to dashes only (best practice), every id and class name on a Fizz Buzz page must use only lowercase letters, numbers and dashes (new check; the validator html check now accepts a `flags` option), and the middle field id is now `middle-name` (was middle_initial / middle-initial). Kaleb's and thuggin6's Fizz Buzz pages use underscores, so they now fail the id checks until they rename.
+Later on 2026-11-25: id naming rule changed to dashes only (best practice), every id and class name on a Fizz Buzz page must use only lowercase letters, numbers and dashes (new check; the validator html check now accepts a `flags` option), and the middle field id is now `middle-name` (was middle_initial / middle-initial). Student Fizz Buzz pages that use underscores now fail the id checks until they are renamed.
 
 New page: `coding-standards.html` (root). Starts with the id/class dash rules, JavaScript naming, file names, then self-documenting code. Registered in `common.html`, `standards.html` and `sites.common.match_files` in `standards/rules.json`, and linked from the Fizz Buzz instructions. Not yet run through the Vicunadator.
 
@@ -78,6 +79,6 @@ Note the footer link count (seven) and any rule that depends on it would change 
 
 ## Environment notes
 
-- These hosts were added to the Default cloud environment's allowed list: `amcrare.github.io`, `docs.google.com`, `kalebweaver33.github.io`, `thuggin6.github.io`. They stay for all future sessions. Remove any that aren't wanted in the environment settings.
+- `docs.google.com` and three student GitHub Pages hosts were added to the Default cloud environment's allowed list. They stay for all future sessions. Remove any that aren't wanted in the environment settings.
 - Google Docs export links redirect to a blocked `googleusercontent.com` host. The `/mobilebasic` view of a doc works.
 - `CLAUDE.md` lists older open decisions (history merge, itis3135 switching to the shared validator, site-detection behavior, repo name). None were touched.

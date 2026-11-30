@@ -31,7 +31,7 @@
   const CREDIT_RE = /(?:designed|created|built|developed|made|crafted)(?:\s+(?:and|&)\s+\w+)?\s+by|a product of|brought to you by|production/i;
   // A credit phrase counts as-is. Failing that, a bare "by" counts when what
   // follows it, within a few words, holds a part of the student's own name
-  // (from the "Name's Mascot" h1) — "by Martinez Digital Designs". A firm name
+  // (from the "Name's Mascot" h1) — "by Rivers Digital Designs". A firm name
   // with no "by" in front of it doesn't say it was made BY that firm, and
   // "powered by GitHub" says nothing about the student.
   const hasDesignerCredit = (footerText, h1) => {
@@ -114,10 +114,10 @@
   }
 
   // Do the words of a mascot phrase share initials, position by position, with
-  // the words of a name? "Thomas McElroy" + "Terrific Muskrat" -> true.
-  // A hyphen in a name is ambiguous ("McCrary-Roffis" is two parts, "Al-Jafari"
+  // the words of a name? "Taylor Reed" + "Terrific Raccoon" -> true.
+  // A hyphen in a name is ambiguous ("Lee-Park" is two parts, "Al-Rashid"
   // is one), so both readings are tried on both sides; a middle initial
-  // ("Kaleb J. Weaver") usually isn't echoed in the phrase, so dropping it is
+  // ("Pat J. Rivers") usually isn't echoed in the phrase, so dropping it is
   // tried too. Shared by the course-site mascot check and the personal-site
   // "no mascot" check so both mean the same thing by "mascot".
   function nameMatchesMascotPhrase(nameStr, mascotStr) {
@@ -586,11 +586,11 @@
 
       // The format check above only confirms SOME word follows "'s" — it
       // doesn't confirm that word is actually your mascot, not just any
-      // word ("Thomas McElroy's Aardvark" would pass it). Words in the
+      // word ("Taylor Reed's Aardvark" would pass it). Words in the
       // mascot phrase should share initials with the words in your name,
-      // positionally — "Terrific Muskrat" matching "Thomas McElroy".
-      // A hyphen in a name is ambiguous: "McCrary-Roffis" is a compound
-      // surname (two initials-worthy parts), but "Al-Jafari" is a single
+      // positionally — "Terrific Raccoon" matching "Taylor Reed".
+      // A hyphen in a name is ambiguous: "Lee-Park" is a compound
+      // surname (two initials-worthy parts), but "Al-Rashid" is a single
       // Arabic-prefix surname (one part) — no single splitting rule gets
       // both right. Try both interpretations (hyphen as a word break, and
       // hyphen kept inside the word) for both sides and accept a match
@@ -817,7 +817,7 @@
     add(!tight.length ? "PASS" : "FAIL",
       "dividers have a space on both sides", tight.map((t) => JSON.stringify(t)).join(", "));
 
-    // An embellishment bookending a heading/title (e.g. "-Adaija's
+    // An embellishment bookending a heading/title (e.g. "-Pat's
     // Webpage-") needs a space between it and the word it wraps — same
     // idea as "dividers have a space on both sides" above, but scoped to
     // headings/title and including dash characters that check deliberately
@@ -1096,10 +1096,10 @@
           // the title is REQUIRED to have its own divider by the general
           // rules, so checking it here would flag every valid personal
           // page. An earlier possessive-name regex here also flagged
-          // ordinary titles like "Sydney's Personal Page".)
+          // ordinary titles like "Pat's Personal Page".)
           // Requires whitespace on BOTH sides of the divider char, same as
           // the general "dividers have a space on both sides" rule — a bare
-          // char match caught decorative bookend dashes ("-Adaija's
+          // char match caught decorative bookend dashes ("-Pat's
           // Webpage-") and hyphenated names ("Mary-Jane") as false coursey.
           const h1DividerRe = /\s[|~•·—-]\s/;
           const coursey = [...new Set(
