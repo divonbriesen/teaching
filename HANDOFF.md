@@ -3,7 +3,7 @@
 Running notes for D.I. and for whoever picks this up next (Claude or a person).
 Update this file at least once a week. Newest entry goes at the top of the log.
 
-Last updated: 2026-11-25 (id naming changed to dashes, see below)
+Last updated: 2026-11-30 (validator now catches a missing stylesheet)
 
 ## How D.I. wants me to work
 
@@ -14,6 +14,11 @@ Last updated: 2026-11-25 (id naming changed to dashes, see below)
 - Site copy follows the voice rules in `CLAUDE.md` (no em dashes, plain words).
 
 ## Log
+
+### 2026-11-30
+
+- Validator: a linked stylesheet that doesn't load now fails "stylesheets in styles/", "page has CSS" and the personal site's "own styling" check, and the message names the file. Before this, the first and last passed on the link alone. Tested in the browser with a missing and a working stylesheet.
+- The grading toolkit's copy of the checker got the same fix. It had also been crashing on every site since the 23 November business card rule, whose `match_pattern` uses a look-behind Python can't compile. That is handled in the toolkit; `rules.json` is unchanged.
 
 ### 2026-11-25
 
