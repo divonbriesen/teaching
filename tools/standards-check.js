@@ -319,12 +319,27 @@
     const localSheets = sheets.filter(isLocal);
     const embedded = ownStyleText;
     const CSS_RULE = "stylesheets in styles/, first named default.css";
+    // A link to a stylesheet proves nothing by itself: load each one, and
+    // remember the ones the server doesn't have. A fetch that throws
+    // (file://, offline) means we can't tell, so it isn't counted missing.
+    let linkedCss = "";
+    const missingSheets = [];
+    for (const s of localSheets) {
+      try {
+        const r = await fetch(s);
+        if (r.ok) linkedCss += await r.text();
+        else missingSheets.push(s);
+      } catch (e) { /* can't tell */ }
+    }
+    const MISSING_SHEET = missingSheets.map(short).join(", ") +
+      " doesn't load - check that the file is there and the name matches exactly (capitals count)";
     // styles/ must be the immediate folder holding a single file directly —
     // not just "styles/" present anywhere in the path (was matching
     // "web115/styles/default.css", reaching into another site's directory)
     // and not a further sub/sub folder inside styles/ itself.
     const inStylesFolder = (s) => /^\.?\/?styles\/[^/]+$/i.test(s);
-    if (!localSheets.length) {
+    if (missingSheets.length) add("FAIL", CSS_RULE, MISSING_SHEET);
+    else if (!localSheets.length) {
       add("PASS", CSS_RULE, embedded.trim() ? "embedded styles only - folder/default.css not required" : "no stylesheets on this page");
     } else if (localSheets.some((s) => !inStylesFolder(s)))
       add("FAIL", CSS_RULE, "outside styles/: " + localSheets.filter((s) => !inStylesFolder(s)).join(", "));
@@ -332,8 +347,7 @@
       add("FAIL", CSS_RULE, "first stylesheet is " + localSheets[0]);
     else add("PASS", CSS_RULE);
 
-    let css = embedded;
-    for (const s of localSheets) css += await getText(s);
+    const css = embedded + linkedCss;
 
     // responsive: two mechanical prerequisites a script CAN see. Whether the
     // layout actually holds up on a phone still needs human eyes.
@@ -464,7 +478,7 @@
       else if (!unexplained.length) add("PASS", BW_RULE, [...new Set(bwUses.map((u) => u.value))].join(", "));
       else add("FAIL", BW_RULE, unexplained.slice(0, 5).map((u) => "`" + cssLines[u.line].trim().slice(0, 50) + "`").join(", ")
         + " - add a comment on that line or the line above that says why (mention white/black)");
-    } else add("FAIL", "page has CSS (linked or embedded)", "no CSS found at all");
+    } else add("FAIL", "page has CSS (linked or embedded)", missingSheets.length ? MISSING_SHEET : "no CSS found at all");
 
     // h1-h3 should read as Title Case — either in the text itself, or via
     // CSS text-transform: capitalize on the headings (a class/id they use,
@@ -1132,7 +1146,8 @@
           // correctly-set-up personal page is allowed to look like.
           const OWN_DEFAULT_CSS = /^\.?\/?(styles\/)?default\.css$/i;
           const ownLocalSheet = localSheets.length === 1 && OWN_DEFAULT_CSS.test(localSheets[0]);
-          if (embedded.trim() && !localSheets.length) add("PASS", "own styling (embedded, or default.css right here)", "embedded");
+          if (ownLocalSheet && missingSheets.length) add("FAIL", "own styling (embedded, or default.css right here)", MISSING_SHEET);
+          else if (embedded.trim() && !localSheets.length) add("PASS", "own styling (embedded, or default.css right here)", "embedded");
           else if (ownLocalSheet) add("PASS", "own styling (embedded, or default.css right here)", localSheets[0]);
           else add("FAIL", "own styling (embedded, or default.css right here)",
             localSheets.length ? "linked: " + localSheets.slice(0, 2).join(", ") : "no embedded styles");
