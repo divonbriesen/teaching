@@ -1370,8 +1370,13 @@
     const closeX = '<span data-vicuña-close style="position:sticky;top:0;float:right;' +
       'cursor:pointer;font:bold 14px/1 sans-serif;color:#666;padding:0 2px;">&#10005;</span>';
     const aboutLink = '<a href="' + VALIDATION_URL + '" target="_blank" rel="noopener" ' +
-      'style="color:#1a5fb4;text-decoration:underline;font-weight:bold;">About this validator</a><br>';
-    panel.innerHTML = closeX + aboutLink + res
+      'style="color:#1a5fb4;text-decoration:underline;font-weight:bold;">About this validator</a>';
+    // GitHub Pages lets a browser hold the checker and its rules for 10
+    // minutes; this fetches both again and reloads the page.
+    const refreshButton = ' &nbsp; <button type="button" data-vicunadator-refresh ' +
+      'style="font:bold 12px/1.2 monospace;color:#222;background:#fff;border:1px solid #444;' +
+      'border-radius:5px;padding:2px 8px;margin:0;width:auto;cursor:pointer;">&#8635; Refresh</button><br>';
+    panel.innerHTML = closeX + aboutLink + refreshButton + res
       .map((r) => r.level === "HEAD"
         ? "<br>&gt;&gt;&gt;&gt;&gt;&gt; <strong>" + esc(r.rule) + "</strong> &lt;&lt;&lt;&lt;&lt;&lt;"
         : icons[r.level] + " " + esc(r.rule) + (r.detail ? " &rarr; found: &quot;" + esc(r.detail) + "&quot;" : ""))
@@ -1394,6 +1399,12 @@
       if (e.target.hasAttribute && e.target.hasAttribute("data-vicuña-close")) {
         panel.style.display = "none";
       }
+      const refresh = e.target.closest && e.target.closest("[data-vicunadator-refresh]");
+      if (refresh) {
+        refresh.disabled = true;
+        refresh.textContent = "Refreshing...";
+        forceRefresh();
+      }
       e.stopPropagation();
     });
     document.addEventListener("click", () => {
@@ -1401,6 +1412,25 @@
     });
     document.body.appendChild(badge);
     document.body.appendChild(panel);
+  }
+
+  // Replace the browser's cached copies of the checker, the rules and this
+  // page, then reload. The script tag's request (no-cors) and a plain fetch
+  // can be cached separately, so the script is refetched both ways. A failed
+  // fetch (offline, blocked) still ends in a reload.
+  async function forceRefresh() {
+    const jobs = [fetch(location.href, { cache: "reload" }), fetch(RULES_URL, { cache: "reload" })];
+    if (SCRIPT_SRC) {
+      jobs.push(fetch(SCRIPT_SRC, { cache: "reload" }));
+      jobs.push(fetch(SCRIPT_SRC, { cache: "reload", mode: "no-cors", credentials: "include" }));
+    }
+    // the page's own scripts and stylesheets, so a just-pushed fix shows up
+    for (const el of document.querySelectorAll('script[src], link[rel="stylesheet"][href]')) {
+      const url = new URL(el.src || el.href, location.href);
+      if (url.origin === location.origin) jobs.push(fetch(url.href, { cache: "reload" }));
+    }
+    await Promise.allSettled(jobs);
+    location.reload();
   }
 
   // Give include-loaders a moment to inject header/footer before checking.
