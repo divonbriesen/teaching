@@ -5,6 +5,11 @@ Update this file at least once a week. Newest entry goes at the top of the log.
 
 Last updated: 2026-11-30 (validator now catches a missing stylesheet)
 
+## 2026-12-02: validator false positive on naming rules (local session)
+
+- The "ids/classes use only lowercase letters, numbers and dashes" rules failed on every page with the Accumulus cloud, because its injected elements (`ACCUMD`, `accumulusDependency`) were in the live HTML being checked. Page rules now ignore injected validator elements.
+- A failing "remove it" HTML rule now shows what it matched.
+
 ## How D.I. wants me to work
 
 - Commit and push straight to `main` on `divonbriesen/teaching`. No pull requests, no waiting for approval, so everything is final on GitHub.
