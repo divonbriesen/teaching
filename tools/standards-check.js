@@ -952,7 +952,12 @@
         // collapse whitespace runs so indentation/newlines don't break
         // position-sensitive patterns (e.g. "word before ©")
         const docText = (d.body ? d.body.textContent : "").replace(/\s+/g, " ");
-        const docHtml = d.documentElement.outerHTML;
+        // Rules judge what the student wrote: drop what the cloud validator
+        // (Accumulus) and this checker add to the live page, whose ids and
+        // classes (ACCUMD, accumulusDependency) would fail naming rules.
+        const ownRoot = d.documentElement.cloneNode(true);
+        for (const el of ownRoot.querySelectorAll('.accumulusDependency, [id^="ACCUM"], .vicunadator-panel, #standards-check-badge')) el.remove();
+        const docHtml = ownRoot.outerHTML;
         const applyChecks = (checks) => {
           for (const c of checks || []) {
             const rule = c.rule || "rule";
@@ -981,7 +986,9 @@
                 }
                 const found = new RegExp(c.pattern, c.flags === undefined ? "i" : c.flags).test(hay);
                 const okc = found === want;
-                let detail = okc ? "" : (want ? "missing" : "found - remove it");
+                // say WHAT was found, so "remove it" points at something
+                const hit = !okc && !want && hay.match(new RegExp(c.pattern, c.flags === undefined ? "i" : c.flags));
+                let detail = okc ? "" : (want ? "missing" : "found - fix or remove: " + (hit ? hit[0].slice(0, 80) : ""));
                 // near-miss hint: strict pattern failed but a looser one
                 // matches — say what's wrong instead of "missing"
                 if (!okc && c.fail_hint_pattern && new RegExp(c.fail_hint_pattern, "i").test(hay)) {
@@ -1242,7 +1249,9 @@
           add("HEAD", "PAGE RULES: " + page.toLowerCase() + (matchedCourseDir ? " in " + matchedCourseDir.toUpperCase() : ""));
           applyChecks(pageRules.checks);
         }
-        if (page === "introduction.html") {
+        // ITSC1110 isn't a web-development course, so its introduction has no
+        // links line (web-standards.html#introduction-webpage).
+        if (page === "introduction.html" && !location.pathname.toLowerCase().includes("/itsc1110/")) {
           // The doc-to-webpage rebuild carries over the six profile links
           // (introductions.html Part 4) — but nothing checked their text,
           // href, order, or that they actually live in the footer like the
