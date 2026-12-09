@@ -87,3 +87,9 @@ Note the footer link count (seven) and any rule that depends on it would change 
 - `docs.google.com` and three student GitHub Pages hosts were added to the Default cloud environment's allowed list. They stay for all future sessions. Remove any that aren't wanted in the environment settings.
 - Google Docs export links redirect to a blocked `googleusercontent.com` host. The `/mobilebasic` view of a doc works.
 - `CLAUDE.md` lists older open decisions (history merge, itis3135 switching to the shared validator, site-detection behavior, repo name). None were touched.
+
+## History rewrite (2026-12-09)
+
+- The commit history was rewritten to remove student names. Every branch has new commit ids, and the old ones no longer exist here.
+- Before doing anything in a clone, run `git fetch origin` and `git reset --hard origin/main` (or clone fresh). Never push an old clone: it would bring the old history, and the names, back.
+- Keep names, usernames and site addresses of real students out of commit messages and code comments. Use made-up examples.
