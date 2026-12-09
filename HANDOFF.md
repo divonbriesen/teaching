@@ -93,3 +93,7 @@ Note the footer link count (seven) and any rule that depends on it would change 
 - The commit history was rewritten to remove student names. Every branch has new commit ids, and the old ones no longer exist here.
 - Before doing anything in a clone, run `git fetch origin` and `git reset --hard origin/main` (or clone fresh). Never push an old clone: it would bring the old history, and the names, back.
 - Keep names, usernames and site addresses of real students out of commit messages and code comments. Use made-up examples.
+
+## Personal page course links (2026-12-09)
+
+- The personal home page rule changed from "exactly one link to the course site" to "at least one". Links to other courses and other relevant pages are fine. Changed in `tools/standards-check.js`, in the toolkit checker, and in the three instruction pages. The checker cannot tell which course a student is in, so a link to any course folder passes. The Canvas assignment text for the ITSC 1110 final website still says "Exactly one link" and needs the same edit.

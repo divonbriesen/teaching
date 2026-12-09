@@ -1138,10 +1138,12 @@
             return false;
           }))];
           add(!mascotHits.length ? "PASS" : "FAIL", MASCOT_RULE, mascotHits.slice(0, 2).join("; "));
-          const courseLinks = anchors.map((a) => a.getAttribute("href") || "").filter(isCourseRef);
-          if (courseLinks.length === 1) add("PASS", "exactly one link to the course site", courseLinks[0]);
-          else if (!courseLinks.length) add("FAIL", "exactly one link to the course site", "none found");
-          else add("FAIL", "exactly one link to the course site", courseLinks.length + " found: " + courseLinks.slice(0, 3).join(", "));
+          // At least one link to a course site. Links to other courses and to other
+          // relevant pages are fine; only a page with no course link at all fails.
+          const courseLinks = [...new Set(anchors.map((a) => a.getAttribute("href") || "").filter(isCourseRef))];
+          const COURSE_LINK_RULE = "links to the course site (other courses and relevant links are fine)";
+          if (courseLinks.length) add("PASS", COURSE_LINK_RULE, courseLinks.slice(0, 3).join(", ") + (courseLinks.length > 3 ? " (+" + (courseLinks.length - 3) + " more)" : ""));
+          else add("FAIL", COURSE_LINK_RULE, "none found");
           const shared = [...sheets, ...scripts, ...imgs].filter((s) => isLocal(s) && isCourseRef(s));
           add(!shared.length ? "PASS" : "FAIL", "site has its own styles/images/scripts and does not use those from other sites",
             shared.slice(0, 4).map(short).join(", "));
