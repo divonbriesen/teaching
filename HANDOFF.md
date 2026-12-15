@@ -3,7 +3,14 @@
 Running notes for D.I. and for whoever picks this up next (Claude or a person).
 Update this file at least once a week. Newest entry goes at the top of the log.
 
-Last updated: 2026-12-15 (discussion boards page explains why to use discussions)
+Last updated: 2026-12-15 (FAQ rework and footer Contact link published)
+
+## 2026-12-15: FAQ rework and footer Contact link (local session)
+
+- Footer link "Want a Recommendation?" on every root page is now "Contact", pointing at `faq.html#why-do-you-not-want-email`. The recommendation page is still there, linked from the FAQ and from the `common.html` list (which also gets a Contact link).
+- `faq.html`: the contact question is renamed "How Do I Reach You, and Why Not Email?", the four contact entries (reach me, recommendation, independent study, teaching assistant) are at the top, and the Title Case failures are fixed.
+- New FAQ entries for independent study and teaching assistant requests. Their rules are a first draft, so check the wording.
+- Validator shows no failures on the FAQ, hub, home and recommendation pages.
 
 ## 2026-12-15: discussion boards explain why discussions beat email (local session)
 
