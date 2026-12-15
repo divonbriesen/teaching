@@ -3,7 +3,13 @@
 Running notes for D.I. and for whoever picks this up next (Claude or a person).
 Update this file at least once a week. Newest entry goes at the top of the log.
 
-Last updated: 2026-11-30 (validator now catches a missing stylesheet)
+Last updated: 2026-12-15 (validator now catches links left at the default blue/purple)
+
+## 2026-12-15: validator missed default-colored links (local session)
+
+- The "link colors overridden" rule passed any page whose CSS had an `a` rule anywhere, even a scoped one like `header nav a`. A link in `<main>` that no rule touched kept the browser's blue/purple and was never called out.
+- The rule now also asks the live page which links still read as the default blue (a browser hides a visited link's real color from scripts, but an untouched link reads as the default). It names up to three, with where they sit, and says to add a color rule plus the same color for `:visited`.
+- Checked on a test page with the problem (fails, names the link) and with a `main a` fix (passes). No false positives on the teaching site's own pages.
 
 ## 2026-12-02: validator false positive on naming rules (local session)
 

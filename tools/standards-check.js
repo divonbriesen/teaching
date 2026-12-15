@@ -451,6 +451,24 @@
           }
         }
       }
+      // A rule like "header nav a" or "footer a" counts as an `a` selector above,
+      // but it leaves every other link on the page (a link inside <main>, say)
+      // in the browser default. A browser hides a visited link's real color
+      // from scripts, but a link no rule touches reads as the default blue, so
+      // ask the live page which links are still that default.
+      const DEFAULT_LINK_BLUE = "rgb(0, 0, 238)";
+      const defaultLinks = [...d.querySelectorAll("a[href]")].filter((a) =>
+        !a.closest("#standards-check-badge, .vicunadator-panel") &&
+        getComputedStyle(a).color === DEFAULT_LINK_BLUE);
+      const where = (a) => {
+        const zone = a.closest("main, header, footer, nav, section, article, aside");
+        return (zone ? zone.tagName.toLowerCase() + " " : "") + 'link "' + a.textContent.replace(/\s+/g, " ").trim().slice(0, 30) + '"';
+      };
+      if (hasLinkOverride && defaultLinks.length) {
+        visitedProblems.push(defaultLinks.length + " link" + (defaultLinks.length === 1 ? " is" : "s are")
+          + " still the default blue/purple (" + [...new Set(defaultLinks.map(where))].slice(0, 3).join(", ")
+          + ") - add a color rule that covers them, plus the same color for :visited");
+      }
       add(hasLinkOverride && !visitedProblems.length ? "PASS" : "FAIL",
         "link colors overridden (no blue/purple/green/red; visited matches normal)",
         !hasLinkOverride ? "no unconditional `a` selector in CSS (only inside @media, or missing entirely)"
