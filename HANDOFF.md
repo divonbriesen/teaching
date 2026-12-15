@@ -3,7 +3,13 @@
 Running notes for D.I. and for whoever picks this up next (Claude or a person).
 Update this file at least once a week. Newest entry goes at the top of the log.
 
-Last updated: 2026-12-15 (validator now catches links left at the default blue/purple)
+Last updated: 2026-12-15 (discussion boards page explains why to use discussions)
+
+## 2026-12-15: discussion boards explain why discussions beat email (local session)
+
+- `discussion-boards.html` now says the boards are also called the class Q&A or the general discussion, and has a new "Why Use Discussions for Communication?" section (answers help everyone, faster replies, searchable, email only for personal matters).
+- `itis3135/assignments.html` link text changed from "General Discussion Instructions" to "Discussion Board Instructions" so the name matches.
+- Validator shows no failures on the discussion boards page.
 
 ## 2026-12-15: validator missed default-colored links (local session)
 
