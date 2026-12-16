@@ -8,6 +8,7 @@ Last updated: 2026-12-15 (FAQ rework and footer Contact link published)
 ## ITSC 1110 course survey results page (2026-12-15)
 
 - New `itsc1110/course_survey_fall_2026.html`: Fall 2026 course evaluation comments, sections combined, TA's name replaced. Linked as "Survey" in the ITSC 1110 menus (not on the generated syllabus page).
+- Same for ITIS 3135: `itis3135/course_survey_fall_2026.html` (052 and 053 combined), "Survey" in the shared header. Both pages open with a note on why they're shared.
 
 ## One shared home page lesson (2026-12-15)
 
