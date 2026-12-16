@@ -9,7 +9,8 @@ Last updated: 2026-12-15 (FAQ rework and footer Contact link published)
 
 - `introductions.html`: course ID format (no spaces or dashes, ID and name bold), middle initial must carry to the display name, caption and alternate text rule, statement must not repeat bullets, Part 4 now includes ITSC1110, and a template plus three made-up samples with an anchored list.
 - Matching wording and accurate alternate text on `introduction-annotated.html` and `introduction-example.html`. New `images/photo-placeholder.svg`.
-- Not changed: the Introduction Webpage rule (`web-standards.html`, `tools/standards-check.js`) still leaves the links line off for ITSC1110.
+- Later the same day: ITSC1110 introduction webpages now include the links line, and CLT Web is gone from the links line everywhere (instructions, samples, `web-standards.html`, `tools/standards-check.js`, both introduction checkers). Five links, four dividers.
+- Still to do for GitHub Pages only: the webspace, FileZilla and VPN pages under `itsc1110/` and `itis3135/`.
 
 ## 2026-12-15: FAQ rework and footer Contact link (local session)
 

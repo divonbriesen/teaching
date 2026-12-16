@@ -96,18 +96,16 @@ This file is a stricter, machine-friendly version of the same checklist.
 
 ## 11. Required Links
 
-- Rule: These links are required only for the web-development courses (ITIS3135, WEB115, WEB215, WEB250). CIS110 students should not be graded on this links requirement.
+- Rule: These links are required only for the web-development courses (WEB115, WEB215, WEB250, ITSC1110, ITIS3135). CIS110 students should not be graded on this links requirement.
 - Rule: Leave exactly one additional blank line after the quote attribution before the links line.
 - Rule: A centered links line is required below the quote block.
 - Check: The links line includes all of the following labels:
-  - CLT Web
   - GitHub
   - GitHub.io
   - freeCodeCamp
   - Codecademy
   - LinkedIn
-- Check: The links appear on one centered line with a divider between each link (example divider: `|`); with 6 required links, this is at least 5 dividers.
-- Check: `CLT Web` links to `https://webpages.charlotte.edu/xy...` where `x` and `y` are first/last initials and remaining characters are alphanumerics.
+- Check: The links appear on one centered line with a divider between each link (example divider: `|`); with 5 required links, this is at least 4 dividers.
 - Check: `GitHub.io` links to `https://xyz.github.io`
 - Check: `GitHub` links to `https://github.com/xyz` where `xyz` is the same as those above.
 - Check: `freeCodeCamp` links to the student's freeCodeCamp profile page (for example: `https://www.freecodecamp.org/<profile-id>`).

@@ -28,8 +28,7 @@
 11. Leave exactly **one blank line**.
 12. Type your **favorite quote** on one line, using curly quotation marks. Do not write "Quote" or "Quote:" before it.
 13. On the very next line, type the **attribution** starting with `-` or `~`.
-14. **[the following are only for classes that involve some web development - NOT CIS110]** Leave one blank line, then add a **centered links line** in this order: `CLT Web | GitHub.io | GitHub | freeCodeCamp | Codecademy | LinkedIn`. Use at least 5 `|` dividers. Do not fake centering with spaces. **CLT Web does not apply to CPCC students (WEB115, WEB215, WEB250)** — skip it and use the other five. Use these URL formats:
-    - **CLT Web:** `https://webpages.charlotte.edu/username`
+14. **[the following are only for classes that involve some web development - NOT CIS110]** Leave one blank line, then add a **centered links line** in this order: `GitHub.io | GitHub | freeCodeCamp | Codecademy | LinkedIn`. Use at least 4 `|` dividers. Do not fake centering with spaces.  Use these URL formats:
     - **GitHub.io:** `https://username.github.io` — username must match GitHub
     - **GitHub:** `https://github.com/username`
     - **freeCodeCamp:** `https://www.freecodecamp.org/username`

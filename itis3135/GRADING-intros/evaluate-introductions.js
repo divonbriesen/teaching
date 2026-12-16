@@ -17,28 +17,20 @@ const COURSE_PROFILES = {
     key: "web",
     label: "WEB",
     requireLinks: true,
-    requireCltWeb: true,
     checkedItemCount: 14,
   },
-  // CPCC's web-development courses (WEB115, WEB215, WEB250) share the UNCC
-  // "web" profile's link requirements, except CLT Web — a
-  // webpages.charlotte.edu page — which only UNC Charlotte students can get.
+  // CPCC's web-development courses (WEB115, WEB215, WEB250).
   webCpcc: {
     key: "webcpcc",
     label: "WEB (CPCC)",
     requireLinks: true,
-    requireCltWeb: false,
     checkedItemCount: 14,
   },
-  // ITSC1110's Introduction Webpage skips the links section entirely — CIS110
-  // never gets an Introduction Webpage assignment at all (Doc-only, forever),
-  // so this profile has no CIS110 use, just this shape reused for ITSC1110.
   itsc1110: {
     key: "itsc1110",
     label: "ITSC1110",
-    requireLinks: false,
-    requireCltWeb: false,
-    checkedItemCount: 13,
+    requireLinks: true,
+    checkedItemCount: 14,
   },
 };
 
@@ -53,7 +45,7 @@ const REQUIRED_LABELS = [
 ];
 
 const REQUIRED_LINKS = [
-  { key: "clt web", display: "CLT Web" },
+  
   { key: "github.io", display: "GitHub.io" },
   { key: "github", display: "GitHub" },
   { key: "freecodecamp", display: "freeCodeCamp" },
@@ -97,7 +89,7 @@ const ISSUE_MESSAGES = {
 
 const LINK_ISSUE_PATTERNS = [
   /^Missing required link label:/,
-  /^CLT Web link must match /,
+  
   /^GitHub link must match /,
   /^GitHub\.io link must match /,
   /^GitHub\.io username must match /,
@@ -390,9 +382,7 @@ function resolveGoogleRedirectUrl(href) {
 function normalizeLinkLabel(text) {
   const lowered = normalizeText(text).toLowerCase();
 
-  if (lowered.includes("clt web")) {
-    return "clt web";
-  }
+  
 
   if (lowered.includes("itis3135.io")) {
     return "itis3135.io";
@@ -1381,10 +1371,7 @@ function validateBlock(block, courseProfile) {
     })),
   );
 
-  // CLT Web (a webpages.charlotte.edu page) doesn't apply to CPCC students.
-  const applicableLinks = REQUIRED_LINKS.filter(
-    (requiredLink) => requiredLink.key !== "clt web" || courseProfile.requireCltWeb,
-  );
+  const applicableLinks = REQUIRED_LINKS;
 
   const linkContainerInfo = block.elements
     .map((element) => {
@@ -1441,7 +1428,7 @@ function validateBlock(block, courseProfile) {
   });
 
   const findAnchor = (label) => anchors.find((anchor) => anchor.label === label);
-  const cltWeb = findAnchor("clt web");
+  
   const github = findAnchor("github");
   const githubIo = findAnchor("github.io");
   const freecodecamp = findAnchor("freecodecamp");
@@ -1461,9 +1448,7 @@ function validateBlock(block, courseProfile) {
     }
   });
 
-  if (cltWeb && !/^https:\/\/webpages\.charlotte\.edu\/[a-z]{2}[a-z0-9]*\/?$/i.test(cltWeb.href)) {
-    issues.push("CLT Web link must match https://webpages.charlotte.edu/xy... pattern.");
-  }
+  
 
   let githubUser = "";
 
@@ -1509,7 +1494,7 @@ function validateBlock(block, courseProfile) {
     }
 
     const dividerCount = linkContainerInfo ? linkContainerInfo.dividerCount : 0;
-    if (dividerCount < 5) {
+    if (dividerCount < 4) {
       issues.push(ISSUE_MESSAGES.linksNeedDividers);
     }
   }

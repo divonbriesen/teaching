@@ -1269,26 +1269,20 @@
           add("HEAD", "PAGE RULES: " + page.toLowerCase() + (matchedCourseDir ? " in " + matchedCourseDir.toUpperCase() : ""));
           applyChecks(pageRules.checks);
         }
-        // ITSC1110 isn't a web-development course, so its introduction has no
-        // links line (web-standards.html#introduction-webpage).
-        if (page === "introduction.html" && !location.pathname.toLowerCase().includes("/itsc1110/")) {
-          // The doc-to-webpage rebuild carries over the six profile links
+        if (page === "introduction.html") {
+          // The doc-to-webpage rebuild carries over the five profile links
           // (introductions.html Part 4) — but nothing checked their text,
           // href, order, or that they actually live in the footer like the
           // rest of the site's identity links. A page could have every
           // link wrong, in the wrong place, with wrong labels, and still
-          // glow green. CLT Web is UNCC-only (introductions.html: CPCC
-          // students skip it), so drop it for the CPCC course dirs.
-          const CPCC_COURSE_DIRS = ["web115", "web-115", "web215", "web-215", "web250", "web-250", "cis110", "cis-110"];
-          const lowPath = location.pathname.toLowerCase();
-          const isCPCC = CPCC_COURSE_DIRS.some((dir) => lowPath.includes("/" + dir + "/"));
-          const REQUIRED_LINKS = (isCPCC ? [] : [{ label: "CLT Web", domain: "webpages.charlotte.edu" }]).concat([
+          // glow green.
+          const REQUIRED_LINKS = [
             { label: "GitHub.io", domain: "github.io" },
             { label: "GitHub", domain: "github.com" },
             { label: "freeCodeCamp", domain: "freecodecamp.org" },
             { label: "Codecademy", domain: "codecademy.com" },
             { label: "LinkedIn", domain: "linkedin.com" },
-          ]);
+          ];
           const footerEl2 = d.querySelector("footer");
           const footerAnchors = footerEl2 ? [...footerEl2.querySelectorAll("a")] : [];
           const findByLabel = (label) => footerAnchors.find((a) => a.textContent.trim() === label);

@@ -42,7 +42,8 @@
           CIS110 (no required links check)
         </option>
         <option value="web">
-          Web-development course (ITIS3135 / WEB115 / WEB215 / WEB250)
+          Web-development course (ITIS3135 / ITSC1110 / WEB115 / WEB215 /
+          WEB250)
         </option>
       </select>
 
@@ -653,7 +654,6 @@
 
           if (courseType === "web") {
             const requiredLinkLabels = [
-              "clt web",
               "github",
               "github.io",
               "freecodecamp",
@@ -674,21 +674,17 @@
 
             const linkLine =
               lines.find(
-                (line) => /clt web/i.test(line) && /github/i.test(line),
+                (line) => /github\.io/i.test(line) && /linkedin/i.test(line),
               ) || "";
             const dividerCount = (linkLine.match(/\|/g) || []).length;
             addCheck(
-              "Web-class links line has at least 5 dividers",
-              dividerCount >= 5,
-              dividerCount >= 5
+              "Web-class links line has at least 4 dividers",
+              dividerCount >= 4,
+              dividerCount >= 4
                 ? ""
-                : "Expected at least 5 | dividers for 6 links.",
+                : "Expected at least 4 | dividers for 5 links.",
             );
 
-            const cltWebOk =
-              /https?:\/\/webpages\.charlotte\.edu\/[a-z]{2}[a-z0-9]*/i.test(
-                joinedLower,
-              );
             const githubIoMatch = joinedLower.match(
               /https?:\/\/([a-z0-9-]+)\.github\.io/i,
             );
@@ -711,11 +707,6 @@
               Boolean(githubMatch) &&
               githubIoMatch[1] === githubMatch[1];
 
-            addCheck(
-              "CLT Web link format looks valid",
-              cltWebOk,
-              cltWebOk ? "" : "Expected webpages.charlotte.edu/xy... URL.",
-            );
             addCheck(
               "GitHub and GitHub.io usernames match",
               githubConsistent,
