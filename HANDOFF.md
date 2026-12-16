@@ -5,6 +5,10 @@ Update this file at least once a week. Newest entry goes at the top of the log.
 
 Last updated: 2026-12-15 (FAQ rework and footer Contact link published)
 
+## One shared home page lesson (2026-12-15)
+
+- New `home-page.html` replaces the separate ITSC 1110 and ITIS 3135 lessons; the two old files forward to it. Canvas was not changed (those courses have ended).
+
 ## Introduction instructions update (2026-12-15)
 
 - `introductions.html`: course ID format (no spaces or dashes, ID and name bold), middle initial must carry to the display name, caption and alternate text rule, statement must not repeat bullets, Part 4 now includes ITSC1110, and a template plus three made-up samples with an anchored list.
