@@ -5,6 +5,10 @@ Update this file at least once a week. Newest entry goes at the top of the log.
 
 Last updated: 2026-12-15 (FAQ rework and footer Contact link published)
 
+## ITSC 1110 course survey results page (2026-12-15)
+
+- New `itsc1110/course_survey_fall_2026.html`: Fall 2026 course evaluation comments, sections combined, TA's name replaced. Linked as "Survey" in the ITSC 1110 menus (not on the generated syllabus page).
+
 ## One shared home page lesson (2026-12-15)
 
 - New `home-page.html` replaces the separate ITSC 1110 and ITIS 3135 lessons; the two old files forward to it. Canvas was not changed (those courses have ended).
