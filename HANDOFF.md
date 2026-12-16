@@ -5,6 +5,10 @@ Update this file at least once a week. Newest entry goes at the top of the log.
 
 Last updated: 2026-12-15 (FAQ rework and footer Contact link published)
 
+## Rate My Professors page (2026-12-15)
+
+- New `rate-my-professors.html` (four listings, by school, counts dated), linked from both survey pages and the Common hub.
+
 ## ITSC 1110 course survey results page (2026-12-15)
 
 - New `itsc1110/course_survey_fall_2026.html`: Fall 2026 course evaluation comments, sections combined, TA's name replaced. Linked as "Survey" in the ITSC 1110 menus (not on the generated syllabus page).
