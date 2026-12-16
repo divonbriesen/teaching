@@ -3,7 +3,15 @@
 Running notes for D.I. and for whoever picks this up next (Claude or a person).
 Update this file at least once a week. Newest entry goes at the top of the log.
 
-Last updated: 2026-12-15 (FAQ rework and footer Contact link published)
+Last updated: 2026-12-16 (surveys, ratings page, shared lessons; all published)
+
+## Start here on another machine (2026-12-16)
+
+- Everything here is committed, pushed and published. Run `git pull` before editing.
+- A clone made before 2026-12-09 must be cloned fresh first (see "History rewrite").
+- **CPCC comes first.** It is D.I.'s full-time job, so list CPCC before Charlotte.
+- Spelling names properly (capitals and spaces) is now part of the introduction instructions, linked to `name.html`. The ratings page lists CPCC first and says which listing to use.
+- The survey pages give the delivery type of each section. There are no CPCC survey pages yet.
 
 ## Rate My Professors page (2026-12-15)
 
