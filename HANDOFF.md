@@ -116,3 +116,9 @@ Note the footer link count (seven) and any rule that depends on it would change 
 ## Personal page course links (2026-12-09)
 
 - The personal home page rule changed from "exactly one link to the course site" to "at least one". Links to other courses and other relevant pages are fine. Changed in `tools/standards-check.js`, in the toolkit checker, and in the three instruction pages. The checker cannot tell which course a student is in, so a link to any course folder passes. The Canvas assignment text for the ITSC 1110 final website still says "Exactly one link" and needs the same edit.
+
+## Spring 2027 syllabi (2026-12-15)
+
+- Added `itsc1110/syllabus.*` and `itis3135/syllabus.*` (web page, PDF, Word) with a Syllabus link in each course menu.
+- Edit `<course>/syllabus.md`, then run `python3 tools/make-syllabus.py`. Do not edit the generated files.
+- One syllabus per course covers all its sections. The university wants it posted one week before classes (January 4, 2027), and the Canvas copy should match.
