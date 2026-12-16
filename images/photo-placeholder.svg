@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 330" width="500" height="330">
+  <rect width="500" height="330" fill="#e4e4e4"/>
+  <text x="250" y="175" font-family="sans-serif" font-size="32" fill="#333333" text-anchor="middle">{Your photo}</text>
+</svg>
