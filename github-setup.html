@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title> D.I. von Briesen's Dapper Innovative Vicuña Buck | GitHub Setup </title>
+    <link rel="stylesheet" href="styles/default.css" />
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+      <script src="https://lint.page/kit/4d0fe3.js" crossorigin="anonymous"></script>
+  </head>
+  <body>
+    <!-- classes below are styling hooks with no semantic element available:
+         site-header/site-footer match the shared stylesheet's landmark rules,
+         home-logo and home-logo-end size the two facing vicuñas, note boxes a
+         rule or caveat, and mirrored (on a span) flips the second camel so the pair faces
+         inward,
+         con-note carries the wordplay tooltip, and subtitle sets the small line
+         under the site name -->
+    <header class="site-header">
+      <h1>
+        <a href="index.html" class="home-logo"
+          ><img
+            src="images/vicuna.svg"
+            alt="Camelid Software vicuña logo - home"
+            width="40"
+            height="40"
+        /></a>
+        D.I. von Briesen's Dapper Innovative Vicuña Buck
+        <img
+          class="home-logo-end"
+          src="images/vicuna.svg"
+          alt=""
+          width="40"
+          height="40"
+        />
+      </h1>
+      <p class="subtitle">Teaching <em class="con-note" tabindex="0">con</em> von Briesen</p>
+      <p class="tagline"><em>GitHub Setup - your sites, on the web</em></p>
+      <nav aria-label="Teaching">
+        <a href="index.html">Home</a>
+        <a href="faq.html">FAQ</a>
+        <a href="schedule.html">Schedule</a>
+        <a href="ai-policy.html">AI Policy</a>
+        <a href="grading.html">Grading</a>
+        <a href="standards.html">Standards</a>
+        <a href="resources.html">Resources</a>
+        <a href="common.html">Common</a>
+      </nav>
+      <nav aria-label="Courses">
+        <a href="cis110/">CIS110</a>
+        <a href="web115/">WEB115</a>
+        <a href="web215/">WEB215</a>
+        <a href="web250/">WEB250</a>
+        <a href="itsc1110/">ITSC1110</a>
+        <a href="itis3135/">ITIS3135</a>
+      </nav>
+    </header>
+
+    <main>
+      <h2>GitHub Setup</h2>
+      <p>
+        Everything you build for my web courses goes on the web with GitHub
+        Pages. When you're done here you'll have the tools installed, your own
+        home page live, and a course site live.
+      </p>
+
+      <section>
+        <h3>Two Kinds of Repos</h3>
+        <ul>
+          <li>
+            <strong>Your home page</strong> gets a repo named exactly
+            <code>yourgithubid.github.io</code>. It's about you, and it's live
+            at <code>https://yourgithubid.github.io/</code>
+          </li>
+          <li>
+            <strong>Each course</strong> gets its own repo, named with the
+            course ID in lowercase with no spaces or dashes
+            (<code>itis3135</code>, <code>itsc1110</code>, <code>web215</code>).
+            It's live at <code>https://yourgithubid.github.io/itis3135/</code>
+          </li>
+        </ul>
+        <p>
+          Why separate? Your home page stays yours after the class ends, and
+          you can share or clean up one course without touching anything else.
+        </p>
+        <pre>yourgithubid.github.io/    repo 1: your home page
+  index.html
+
+itis3135/                  repo 2: your course site
+  index.html
+  components/  images/  scripts/  styles/</pre>
+      </section>
+
+      <section>
+        <h3>Tools &amp; Account</h3>
+        <ul>
+          <li>Install <strong>VSCode</strong>.</li>
+          <li>
+            Make a work folder somewhere sensible, like
+            <strong>Documents/GitHub</strong>. Not Downloads, not Desktop. Know
+            how to get to it.
+          </li>
+          <li>
+            Create a <strong>GitHub account</strong> (use a personal email so
+            you keep access after you leave school) and install
+            <strong>GitHub Desktop</strong>.
+          </li>
+          <li>
+            Optional warm-up: GitHub's
+            <a href="https://docs.github.com/en/get-started/using-github/hello-world"
+              >Hello World tutorial</a
+            >.
+          </li>
+        </ul>
+      </section>
+
+      <section id="home-repo">
+        <h3>Repo 1: Your Home Page</h3>
+        <ol>
+          <li>
+            In GitHub Desktop, choose <strong>File, New Repository</strong>.
+            Name it <strong>yourgithubid.github.io</strong> (login Bobby77
+            gets Bobby77.github.io), put it in your work folder, and check the
+            box for a readme.
+          </li>
+          <li>
+            In VSCode, open that folder and create
+            <strong>index.html</strong> with your name on it. Install the
+            <strong>Live Server</strong> extension (Ritwick Dey) and use Go
+            Live to preview.
+          </li>
+          <li>
+            In GitHub Desktop, <strong>commit</strong>, then
+            <strong>publish the repository</strong>. Uncheck "Keep this code
+            private" - these are public webpages.
+          </li>
+          <li>
+            On github.com, go to the repo's <strong>Settings, Pages</strong>.
+            Choose "Deploy from a branch", branch <strong>main</strong>, folder
+            <strong>/ (root)</strong>, and save.
+          </li>
+          <li>
+            Load <code>https://yourgithubid.github.io/</code>. It can take a
+            few minutes.
+          </li>
+        </ol>
+      </section>
+
+      <section id="course-repo">
+        <h3>Repo 2: Your Course Site</h3>
+        <ol>
+          <li>
+            Make another new repository in your work folder, named for your
+            course (for example <strong>itis3135</strong>).
+          </li>
+          <li>
+            Create <strong>index.html</strong> with your name and the course
+            ID in an h1.
+          </li>
+          <li>
+            Create the folders <strong>components</strong>,
+            <strong>images</strong>, <strong>scripts</strong> and
+            <strong>styles</strong>. GitHub ignores a folder until it has a
+            file in it. That's fine.
+          </li>
+          <li>
+            Commit, publish it as a <strong>public</strong> repo, and turn on
+            Pages the same way you did for your home page.
+          </li>
+          <li>
+            Load <code>https://yourgithubid.github.io/itis3135/</code> (with
+            your course ID).
+          </li>
+        </ol>
+      </section>
+
+      <section>
+        <h3>Link Them</h3>
+        <p>
+          Your home page needs a link to each course site. Use the full
+          address, since the course is a different repo:
+        </p>
+        <pre>&lt;a href="https://yourgithubid.github.io/itis3135/"&gt;My ITIS3135 site&lt;/a&gt;</pre>
+        <p>
+          Commit and push <strong>both</strong> repos, then click the link on
+          your live home page to make sure it works.
+        </p>
+      </section>
+
+      <section>
+        <h3>Good to Know</h3>
+        <ul>
+          <li>
+            <strong>Getting a 404?</strong> Check that Pages is turned on for
+            that repo, that you pushed, and that there's an index.html. GitHub
+            Pages never lists a folder's files for you.
+          </li>
+          <li>
+            <strong>Slow to update?</strong> Changes can take a few minutes to
+            show up. Keep your images a sensible size.
+          </li>
+          <li>
+            <strong>Already have a course folder inside your home page
+            repo?</strong> Move those files into the course's own repo, delete
+            the old folder, and push both. The address stays the same.
+          </li>
+          <li>
+            <a href="https://pages.github.com/">pages.github.com</a> explains
+            the rest.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h3>Submitting</h3>
+        <ul>
+          <li>Both repo addresses on github.com.</li>
+          <li>Both live addresses on github.io.</li>
+          <li>Anything you'd like to note.</li>
+        </ul>
+        <p>
+          <strong>What gets checked:</strong> both sites load, and your name is
+          on each. If the assignment has peer review, reply to two classmates:
+          find a real problem and tell them politely.
+        </p>
+        <p>
+          If your instructor assigns the team activity, the steps are on
+          <a href="itis3135/github_collaboration_instructions.html"
+            >GitHub Collaboration</a
+          >. Otherwise, skip it.
+        </p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <span class="mirrored">&#128042;</span> This site is a Camelid Software
+        Production, who'd-wanna-copy-this 2026
+        <a href="about.html">About DI</a>
+        <a href="name.html">My Name</a>
+        <a href="faq.html#why-do-you-not-want-email">Contact</a>
+        &#128043;
+      </p>
+      <p>
+        <em
+          >If you keep on doin' what you've been doin' yer gonna keep on
+          gettin' what you've been gettin!</em
+        >
+      </p>
+    </footer>
+    <script src="tools/standards-check.js" defer></script>
+  </body>
+</html>

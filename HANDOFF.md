@@ -10,7 +10,7 @@ Last updated: 2026-12-15 (FAQ rework and footer Contact link published)
 - `introductions.html`: course ID format (no spaces or dashes, ID and name bold), middle initial must carry to the display name, caption and alternate text rule, statement must not repeat bullets, Part 4 now includes ITSC1110, and a template plus three made-up samples with an anchored list.
 - Matching wording and accurate alternate text on `introduction-annotated.html` and `introduction-example.html`. New `images/photo-placeholder.svg`.
 - Later the same day: ITSC1110 introduction webpages now include the links line, and CLT Web is gone from the links line everywhere (instructions, samples, `web-standards.html`, `tools/standards-check.js`, both introduction checkers). Five links, four dividers.
-- Still to do for GitHub Pages only: the webspace, FileZilla and VPN pages under `itsc1110/` and `itis3135/`.
+- GitHub Pages only: new shared `github-setup.html` (two kinds of repos: `yourgithubid.github.io` for the home page, one repo per course). Webspace, FileZilla and VPN wording removed site-wide. The two old ITIS setup pages now forward to it so LMS links keep working. `standards-check.js` still recognizes old `webpages.charlotte.edu` addresses.
 
 ## 2026-12-15: FAQ rework and footer Contact link (local session)
 

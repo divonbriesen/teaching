@@ -1448,7 +1448,7 @@
       "pages": {}
     },
     "personal": {
-      "match": "webspace root (host-aware, code-side)",
+      "match": "site root (host-aware, code-side)",
       "comment": "M3A: the personal home page. Code checks: personal h1/title, single course link, no shared assets, embedded styles.",
       "site_checks": [],
       "pages": {}
@@ -1472,6 +1472,7 @@
         "discussion-boards.html",
         "emojis.html",
         "faq.html",
+        "github-setup.html",
         "grading.html",
         "index.html",
         "introduction-annotated.html",

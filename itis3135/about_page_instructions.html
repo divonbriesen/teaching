@@ -34,21 +34,22 @@
         <h3>How Everything Connects</h3>
         <p>
           This is a <em>work in progress</em> - the map below shows what your
-          completed assignments will look like by the end of the course. Note
-          the whole tree is duplicated between your school webspace
-          (webpages.charlotte.edu) and your GitHub Pages site.
+          completed assignments will look like by the end of the course. Your home page and
+          your course site are separate
+          <a href="../github-setup.html">repos</a>.
         </p>
         <pre>
-public_html/          ← webpages.charlotte.edu/youruserid/  (duplicated at yourgithubid.github.io)
+yourgithubid.github.io/   ← repo 1: your home page
+└── index.html            links to the Course Site
+
+itis3135/                 ← repo 2: your course site, at yourgithubid.github.io/itis3135/
 │
-├── index.html        ← Personal Home Page — links to the Course Site
-│
-├── yourfirmname.co/  ← DESIGN FIRM SITE (standalone; may instead live inside itis3135/)
+├── yourfirmname.co/  ← DESIGN FIRM SITE (standalone site inside the repo)
 │   └── index.html       linked from every COURSE page footer ("Designed by …");
 │                        optional in footers elsewhere
 │
-└── itis3135/         ← COURSE SITE (matching header/footer on every page)
-    │
+│   COURSE SITE (matching header/footer on every page)
+│
     ├── components/      header.html, footer.html — shared by all course pages
     ├── styles/          default.css
     ├── scripts/

@@ -858,13 +858,11 @@
       badBookends.slice(0, 3).map((t) => JSON.stringify(t.trim())).join(", "));
 
     // Internal references must be relative WITHIN the same site: an absolute
-    // URL back into the student's own webspace (links or assets) should be a
+    // URL back into the student's own site (links or assets) should be a
     // relative path when it stays on this site, but crossing into a
     // different declared site (course/hobby/mascot/personal/designfirm — a
     // standalone site by design) is a legitimate absolute reference, the
-    // same way the footer's site/home link is (still always exempt: the CLT
-    // and GH copies are identical files, so that link must be absolute to
-    // point at a fixed home no matter which copy you're reading).
+    // same way the footer's site/home link is (still always exempt).
     const ownRoot = (location.host + "/" + (location.pathname.split("/").filter(Boolean)[0] || "")).toLowerCase();
     const allRefs = [...anchors.filter((a) => !a.closest("footer")).map((a) => a.getAttribute("href") || ""),
       ...sheets, ...scripts, ...imgs];
@@ -1178,7 +1176,6 @@
           else if (ownLocalSheet) add("PASS", "own styling (embedded, or default.css right here)", localSheets[0]);
           else add("FAIL", "own styling (embedded, or default.css right here)",
             localSheets.length ? "linked: " + localSheets.slice(0, 2).join(", ") : "no embedded styles");
-          add("INFO", "CLT and GitHub Pages copies match", "compare the pair by eye");
         }
         if (site === "mascot") {
           const hf = [...d.querySelectorAll("header,footer")];

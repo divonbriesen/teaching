@@ -161,9 +161,10 @@
       <ul>
         <li>
           <strong>Relative links inside your own site.</strong> An absolute URL
-          pointing back into your own webspace is a failure, because your CLT
-          and GitHub copies must both work. The exception is the footer's
-          home and site links, which are absolute so they always point to one home, whichever copy the reader is on.
+          pointing back into the same site is a failure, because relative links
+          keep working in Live Server and when a folder moves. The exception is
+          the footer's home and site links, which are absolute because they go
+          to your other repos.
         </li>
         <li>
           <strong>Explain the non-semantic bits.</strong> Prefer a real element
@@ -244,28 +245,30 @@
         </p>
       </blockquote>
 <section>
-      <h3>Before the Course Site: Your Root Site</h3>
+      <h3>Before the Course Site: Your Home Page</h3>
       <p>
-        Your webspace root has an <code>index.html</code> that isn't
-        course work. It introduces you and points onward. From there, an
-        obvious relative link leads to the course, labelled with the course ID
+        Your <code>yourgithubid.github.io</code> repo has an
+        <code>index.html</code> that isn't course work. It introduces you and points onward. From there, an obvious link leads to the course, labelled with the course ID
         in capitals and no spaces - "Click to go to WEB250" - and it points at
-        the course <em>folder</em>, named for the course ID in lowercase, not
-        at a particular page inside it.
+        the course <em>site</em>, its own repo named for the course ID in
+        lowercase, not at a particular page inside it.
       </p>
       <ul>
-        <li>Root page: <code>index.html</code>, no class content on it</li>
+        <li>Home page: <code>index.html</code>, no class content on it</li>
         <li>Link text has the course ID in caps: WEB250, ITIS3135</li>
-        <li>Link target is the folder: <code>web250/</code>, not a page</li>
-        <li>The link is relative, never absolute</li>
+        <li>
+          Link target is the site, not a page:
+          <code>https://yourgithubid.github.io/web250/</code>
+        </li>
+        <li>Use the full address, since it's a different repo</li>
       </ul>
 
       <h3>The Footer, in Order</h3>
       <p>
-        Every page's footer has a nav with these seven links, as absolute URLs, because they point to fixed homes whichever copy of your site a reader is on:
+        Every page's footer has a nav with these six links, as absolute URLs, because they point outside this
+        site:
       </p>
       <ol>
-        <li>Your webspace</li>
         <li>Your GitHub.com account</li>
         <li>Your GitHub.io root page</li>
         <li>Your GitHub.io page for this course</li>
@@ -475,12 +478,11 @@
               <li>
                 Relative URLs are for any page that's part of the same site you
                 are linking from. Standard navbars should all be relative. An
-                absolute URL that points back into your own webspace (links,
+                absolute URL that points back into the same site (links,
                 images, stylesheets, or scripts) is a failure - make it
-                relative. <strong>Exception: footer site links.</strong> Your
-                CLT and GitHub copies are identical files, so the footer's
-                home/site links (GitHub.io, GitHub, etc.) must be absolute - they point at a fixed home no matter which copy the reader is
-                on.
+                relative. <strong>Exception: footer site links.</strong> The footer's home and
+                site links (GitHub.io, GitHub, etc.) go to other repos, so
+                they're absolute.
               </li>
               <li>
                 Relative links should NOT open in new windows/tabs - unless

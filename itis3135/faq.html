@@ -43,7 +43,7 @@
           <li><a href="#i-enrolled-late-do-earlier-grades-count">I enrolled late. Do the earlier assignments count against me?</a></li>
           <li><a href="#what-exactly-do-i-do-on-codecademy">What exactly do I do on Codecademy and freeCodeCamp?</a></li>
           <li><a href="#my-name-isnt-in-the-table-of-contents">My name isn't in the introductions table of contents.</a></li>
-          <li><a href="#filezilla-wont-show-my-files">FileZilla connects but won't show my files.</a></li>
+          <li><a href="#github-pages-404">My GitHub Pages site shows a 404.</a></li>
           <li><a href="#what-goes-in-a-work-log-post">What goes in a work log post?</a></li>
           <li><a href="#a-link-on-your-site-is-broken">A link on your site is broken. Now what?</a></li>
           <li><a href="#can-i-ask-something-anonymously">Can I ask something anonymously?</a></li>
@@ -214,23 +214,17 @@
         </p>
       </section>
 
-      <section class="faq-item" id="filezilla-wont-show-my-files">
-        <h3><span class="faq-mark">Q:</span> FileZilla Connects but Won't Show My Files.</h3>
+      <section class="faq-item" id="github-pages-404">
+        <h3><span class="faq-mark">Q:</span> My GitHub Pages Site Shows a 404.</h3>
         <p><span class="faq-mark faq-mark-answer">A:</span>
-          You're almost certainly off campus without the VPN. Your university
-          webspace is a campus service, so from anywhere else you need to
-          connect through Cisco Secure Client at
-          <a href="https://vpn.charlotte.edu">vpn.charlotte.edu</a> first, then
-          reconnect in FileZilla.
+          Check three things: Pages is turned on in that repo's settings, you
+          pushed your latest work, and the folder has an
+          <code>index.html</code>. File names are case sensitive, so
+          <code>Index.html</code> won't do.
         </p>
         <p>
-          Once you're in, your pages belong in <code>public_html</code> - that's
-          the folder the web actually serves. Anything outside it won't appear
-          at your web address.
-        </p>
-        <p>
-          The VPN is only needed for the university webspace. GitHub Pages and
-          this site are on the open web and need nothing special.
+          Changes can take a few minutes to show up. The steps are on
+          <a href="../github-setup.html">GitHub Setup</a>.
         </p>
       </section>
 

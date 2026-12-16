@@ -54,10 +54,10 @@
         This is one assignment, and it builds your course site's first three
         pages: <strong>Home</strong>, <strong>Introduction</strong>, and
         <strong>Contract</strong>. Each page has its own part below, and they
-        point to each other. The site goes in a folder in your UNC Charlotte
-        webspace: webpages.charlotte.edu/youruserid/itsc1110/. Your personal
-        <a href="home_page_instructions.html">home page</a> sits one level
-        above it and links down to it. Two more pages, the AI Introduction and
+        point to each other. The site goes in its own repo named itsc1110 (see
+        <a href="../github-setup.html">GitHub Setup</a>), live at
+        yourgithubid.github.io/itsc1110/. Your personal
+        <a href="home_page_instructions.html">home page</a> is a separate repo and links to it. Two more pages, the AI Introduction and
         the Slideshow, come later with the final site.
       </p>
 
@@ -70,8 +70,8 @@
         </p>
         <ul>
           <li>
-            The itsc1110 folder, loading at
-            webpages.charlotte.edu/youruserid/itsc1110/.
+            The itsc1110 repo, loading at
+            yourgithubid.github.io/itsc1110/.
           </li>
           <li>
             Three pages in it - index.html, introduction.html, and
@@ -82,7 +82,7 @@
             A menu on each page that links to all three.
           </li>
           <li>
-            A link from your home page down to the folder.
+            A link from your home page to the course site.
           </li>
         </ul>
         <p>
@@ -94,23 +94,24 @@
       <section id="organize">
         <h3>Organize Your Websites</h3>
         <p>
-          You end up with two sites, one inside the other. Here is how they
-          are laid out in your UNC Charlotte webspace:
+          You end up with two sites, each in its own repo:
         </p>
-        <pre>public_html/                 your webspace root
-  index.html                 your personal home page
-  itsc1110/                  your course site (lowercase, no spaces)
-    index.html               Home
-    introduction.html        Introduction
-    contract.html            Contract
-    ai_introduction.html     AI Introduction
-    slideshow.html           Mascot Slideshow
-    components/              header.html and footer.html, shared by all five pages
-    scripts/  styles/  images/</pre>
+        <pre>yourgithubid.github.io/      repo 1: your personal home page
+  index.html
+
+itsc1110/                    repo 2: your course site (lowercase, no spaces)
+  index.html                 Home
+  introduction.html          Introduction
+  contract.html              Contract
+  ai_introduction.html       AI Introduction
+  slideshow.html             Mascot Slideshow
+  components/                header.html and footer.html, shared by all five pages
+  scripts/  styles/  images/</pre>
         <ul>
           <li>
             <strong>Your personal home page</strong> is
-            <code>index.html</code> at the root of <code>public_html</code>.
+            <code>index.html</code> in your
+            <code>yourgithubid.github.io</code> repo.
             It's YOUR page: about you, with no mascot and nothing about the
             course except a link to your course site
             (<code>itsc1110/</code>). Both validators, Accumulus (the cloud)
@@ -118,7 +119,7 @@
           </li>
           <li>
             <strong>Your course site</strong> is the <code>itsc1110</code>
-            folder (all lowercase, no spaces) and has five pages: Home,
+            repo (all lowercase, no spaces) and has five pages: Home,
             Introduction, Contract, AI Introduction, and Slideshow. All five
             share one header and one footer, and both validators show green
             on every one of them.
@@ -127,7 +128,7 @@
       </section>
 
       <section>
-        <h3>The Folder</h3>
+        <h3>The Repo</h3>
         <p>
           Name it <strong>itsc1110</strong> - all lowercase, no dashes, no
           spaces. The checker looks for exactly that. Inside:
@@ -147,13 +148,12 @@
           </li>
         </ul>
         <p>
-          Your <a href="home_page_instructions.html">home page</a> links down
-          to the folder with a relative link that ends at the folder, not at a
-          page: <code>itsc1110/</code>. The folder sits inside your
-          <strong>public_html</strong> folder on the server, and it is the
-          only place your course work goes. The AI Introduction and the
-          Slideshow (ai_introduction.html and slideshow.html) join the same
-          folder later, with the final site.
+          Your <a href="home_page_instructions.html">home page</a> links to the
+          course site with its full address, ending at the folder, not at a
+          page: <code>https://yourgithubid.github.io/itsc1110/</code>. This
+          repo is the only place your course work goes. The AI Introduction and
+          the Slideshow (ai_introduction.html and slideshow.html) join it
+          later, with the final site.
         </p>
       </section>
 
@@ -302,7 +302,7 @@
         <h3>What We Check in the Final Site</h3>
         <ul>
           <li>
-            The folder is named itsc1110, and holds index.html,
+            The repo is named itsc1110, and holds index.html,
             introduction.html, contract.html, ai_introduction.html, and
             slideshow.html.
           </li>
@@ -332,7 +332,8 @@
       <section>
         <h3>Submitting</h3>
         <p>
-          Submit the address of your course site - webpages.charlotte.edu/youruserid/itsc1110/,
+          Submit the address of your course site -
+          yourgithubid.github.io/itsc1110/,
           without index.html on the end. Canvas has the due date and the point value. At the checkpoint, that is all
           we look at: the pages are there and they link to each other.
         </p>
@@ -345,7 +346,7 @@
       <section>
         <h3>Later: The AI Introduction and the Slideshow</h3>
         <p>
-          The final site adds two more pages to the same folder, and the menu
+          The final site adds two more pages to the same repo, and the menu
           links to them too.
         </p>
         <ul>
@@ -396,16 +397,9 @@
         </p>
         <ul>
           <li>
-            Move <code>slideshow.html</code> into your <code>itsc1110</code>
-            folder and keep the pictures (mascot_1, mascot_2, and so on) in
+            Put <code>slideshow.html</code> in your <code>itsc1110</code>
+            repo and keep the pictures (mascot_1, mascot_2, and so on) in
             its <code>images</code> folder.
-          </li>
-          <li>
-            The slideshow assignment may have had you put
-            <code>slideshow.html</code> at the root of your webspace. If you
-            did, you need to move it, and the pictures it uses, into your
-            <code>itsc1110</code> folder, then check that the picture paths in
-            the page still work.
           </li>
           <li>
             It uses the same shared header and footer as your other four
